@@ -9,6 +9,8 @@ export default {
         lg: ".5625rem", /* 9px */
         md: ".375rem", /* 6px */
         sm: ".1875rem", /* 3px */
+        xl: "1rem", /* 16px - glassmorphism */
+        "2xl": "1.5rem", /* 24px - glassmorphism */
       },
       colors: {
         // Flat / base colors (regular buttons)
@@ -100,8 +102,40 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-glow": "pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "slide-up": "slide-up 0.5s ease-out",
+        "fade-in": "fade-in 0.6s ease-out",
+        "scale-in": "scale-in 0.3s ease-out",
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+      boxShadow: {
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.4)',
+        'glass-lg': '0 12px 48px rgba(0, 0, 0, 0.5)',
+        'glow-blue': '0 0 20px rgba(74, 144, 255, 0.3)',
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [
+    require("tailwindcss-animate"), 
+    require("@tailwindcss/typography"),
+    function({ addUtilities }: any) {
+      addUtilities({
+        '.glass': {
+          background: 'rgba(255, 255, 255, 0.08)',
+          backdropFilter: 'blur(20px) saturate(180%)',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+        },
+        '.glass-hover': {
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            background: 'rgba(255, 255, 255, 0.12)',
+            transform: 'translateY(-2px)',
+            boxShadow: '0 12px 48px rgba(0, 0, 0, 0.5)',
+          },
+        },
+      })
+    }
+  ],
 } satisfies Config;

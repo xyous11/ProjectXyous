@@ -2,92 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE */
+/* GLASSMORPHISM DARK THEME - iOS 26 Style */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
 
   /* Automatic computation of border around primary / danger buttons */
-  --opaque-button-border-intensity: -8; /* In terms of percentages */
+  --opaque-button-border-intensity: 9; /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
 
-  --background: 240 3% 96%;
+  /* Dark grey gradient background */
+  --background: 222 15% 8%;
 
-  --foreground: 240 6% 10%;
+  --foreground: 0 0% 95%;
 
-  --border: 240 4% 86%;
+  --border: 220 10% 18%;
 
-  --card: 240 3% 94%;
+  /* Glass card with subtle elevation */
+  --card: 222 12% 10%;
 
-  --card-foreground: 240 6% 10%;
+  --card-foreground: 0 0% 95%;
 
-  --card-border: 240 4% 88%;
+  --card-border: 220 10% 14%;
 
-  --sidebar: 240 3% 92%;
+  --sidebar: 222 12% 12%;
 
-  --sidebar-foreground: 240 6% 10%;
+  --sidebar-foreground: 0 0% 95%;
 
-  --sidebar-border: 240 4% 84%;
+  --sidebar-border: 220 10% 16%;
 
-  --sidebar-primary: 217 91% 60%;
+  /* Galaxy blue primary */
+  --sidebar-primary: 214 100% 65%;
 
   --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: 240 5% 84%;
+  --sidebar-accent: 220 12% 18%;
 
-  --sidebar-accent-foreground: 240 6% 10%;
+  --sidebar-accent-foreground: 0 0% 95%;
 
-  --sidebar-ring: 217 91% 60%;
+  --sidebar-ring: 214 100% 65%;
 
-  --popover: 240 4% 90%;
+  --popover: 222 12% 14%;
 
-  --popover-foreground: 240 6% 10%;
+  --popover-foreground: 0 0% 95%;
 
-  --popover-border: 240 4% 82%;
+  --popover-border: 220 10% 18%;
 
-  --primary: 217 91% 60%;
+  /* Galaxy blue gradient */
+  --primary: 214 100% 65%;
 
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 240 5% 82%;
+  --secondary: 220 12% 20%;
 
-  --secondary-foreground: 240 6% 10%;
+  --secondary-foreground: 0 0% 95%;
 
-  --muted: 240 6% 88%;
+  --muted: 220 15% 16%;
 
-  --muted-foreground: 240 5% 35%;
+  --muted-foreground: 220 8% 70%;
 
-  --accent: 217 20% 86%;
+  --accent: 214 80% 22%;
 
-  --accent-foreground: 240 6% 10%;
+  --accent-foreground: 0 0% 95%;
 
   --destructive: 0 84% 60%;
 
   --destructive-foreground: 0 0% 100%;
 
-  --input: 240 6% 72%;
-  --ring: 217 91% 60%;
-  --chart-1: 217 91% 60%;
-  --chart-2: 262 83% 58%;
-  --chart-3: 173 58% 39%;
-  --chart-4: 43 96% 56%;
-  --chart-5: 27 87% 67%;
+  --input: 220 15% 28%;
+  --ring: 214 100% 65%;
+  --chart-1: 214 100% 70%;
+  --chart-2: 262 83% 68%;
+  --chart-3: 173 58% 49%;
+  --chart-4: 43 96% 66%;
+  --chart-5: 27 87% 77%;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Poppins', 'Open Sans', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Poppins', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: 'SF Mono', Menlo, monospace;
-  --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 2px 0px 0px hsl(240 3% 10% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(240 3% 10% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(240 3% 10% / 0.00), 0px 1px 2px -1px hsl(240 3% 10% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(240 3% 10% / 0.00), 0px 1px 2px -1px hsl(240 3% 10% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(240 3% 10% / 0.00), 0px 2px 4px -1px hsl(240 3% 10% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(240 3% 10% / 0.00), 0px 4px 6px -1px hsl(240 3% 10% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(240 3% 10% / 0.00), 0px 8px 10px -1px hsl(240 3% 10% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(240 3% 10% / 0.00);
+  --radius: 1rem; /* 16px for glassmorphism */
+  --shadow-2xs: 0px 2px 0px 0px hsl(222 15% 0% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(222 15% 0% / 0.00);
+  --shadow-sm: 0px 4px 8px 0px hsl(222 15% 0% / 0.20);
+  --shadow: 0px 8px 16px 0px hsl(222 15% 0% / 0.30);
+  --shadow-md: 0px 8px 32px 0px hsl(222 15% 0% / 0.40);
+  --shadow-lg: 0px 12px 48px 0px hsl(222 15% 0% / 0.50);
+  --shadow-xl: 0px 16px 64px 0px hsl(222 15% 0% / 0.60);
+  --shadow-2xl: 0px 20px 80px 0px hsl(222 15% 0% / 0.70);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -123,85 +127,58 @@
 }
 
 .dark {
+  /* Same as root for glassmorphism consistency */
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
 
-  --opaque-button-border-intensity: 9;  /* In terms of percentages */
+  --opaque-button-border-intensity: 9;
 
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 240 5% 8%;
-
+  --background: 222 15% 8%;
   --foreground: 0 0% 95%;
-
-  --border: 240 4% 18%;
-
-  --card: 240 5% 10%;
-
+  --border: 220 10% 18%;
+  --card: 222 12% 10%;
   --card-foreground: 0 0% 95%;
-
-  --card-border: 240 4% 14%;
-
-  --sidebar: 240 5% 12%;
-
+  --card-border: 220 10% 14%;
+  --sidebar: 222 12% 12%;
   --sidebar-foreground: 0 0% 95%;
-
-  --sidebar-border: 240 4% 16%;
-
-  --sidebar-primary: 217 91% 60%;
-
+  --sidebar-border: 220 10% 16%;
+  --sidebar-primary: 214 100% 65%;
   --sidebar-primary-foreground: 0 0% 100%;
-
-  --sidebar-accent: 240 6% 18%;
-
+  --sidebar-accent: 220 12% 18%;
   --sidebar-accent-foreground: 0 0% 95%;
-
-  --sidebar-ring: 217 91% 60%;
-
-  --popover: 240 5% 14%;
-
+  --sidebar-ring: 214 100% 65%;
+  --popover: 222 12% 14%;
   --popover-foreground: 0 0% 95%;
-
-  --popover-border: 240 4% 18%;
-
-  --primary: 217 91% 60%;
-
+  --popover-border: 220 10% 18%;
+  --primary: 214 100% 65%;
   --primary-foreground: 0 0% 100%;
-
-  --secondary: 240 5% 20%;
-
+  --secondary: 220 12% 20%;
   --secondary-foreground: 0 0% 95%;
-
-  --muted: 240 6% 16%;
-
-  --muted-foreground: 240 4% 70%;
-
-  --accent: 217 18% 22%;
-
+  --muted: 220 15% 16%;
+  --muted-foreground: 220 8% 70%;
+  --accent: 214 80% 22%;
   --accent-foreground: 0 0% 95%;
-
   --destructive: 0 84% 60%;
-
   --destructive-foreground: 0 0% 100%;
-
-  --input: 240 6% 28%;
-  --ring: 217 91% 60%;
-  --chart-1: 217 91% 70%;
+  --input: 220 15% 28%;
+  --ring: 214 100% 65%;
+  --chart-1: 214 100% 70%;
   --chart-2: 262 83% 68%;
   --chart-3: 173 58% 49%;
   --chart-4: 43 96% 66%;
   --chart-5: 27 87% 77%;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(240 3% 0% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(240 3% 0% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(240 3% 0% / 0.00), 0px 1px 2px -1px hsl(240 3% 0% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(240 3% 0% / 0.00), 0px 1px 2px -1px hsl(240 3% 0% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(240 3% 0% / 0.00), 0px 2px 4px -1px hsl(240 3% 0% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(240 3% 0% / 0.00), 0px 4px 6px -1px hsl(240 3% 0% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(240 3% 0% / 0.00), 0px 8px 10px -1px hsl(240 3% 0% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(240 3% 0% / 0.00);
+  --shadow-2xs: 0px 2px 0px 0px hsl(222 15% 0% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(222 15% 0% / 0.00);
+  --shadow-sm: 0px 4px 8px 0px hsl(222 15% 0% / 0.20);
+  --shadow: 0px 8px 16px 0px hsl(222 15% 0% / 0.30);
+  --shadow-md: 0px 8px 32px 0px hsl(222 15% 0% / 0.40);
+  --shadow-lg: 0px 12px 48px 0px hsl(222 15% 0% / 0.50);
+  --shadow-xl: 0px 16px 64px 0px hsl(222 15% 0% / 0.60);
+  --shadow-2xl: 0px 20px 80px 0px hsl(222 15% 0% / 0.70);
 
   /* Fallback for older browsers */
   --sidebar-primary-border: hsl(var(--sidebar-primary));
@@ -238,7 +215,56 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
+    background: linear-gradient(135deg, #0f0f14 0%, #1a1a1f 50%, #0f0f14 100%);
+    min-height: 100vh;
+  }
+
+  html[dir="rtl"] body {
+    direction: rtl;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(74, 144, 255, 0.3);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 30px rgba(74, 144, 255, 0.5);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

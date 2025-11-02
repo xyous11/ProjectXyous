@@ -11,15 +11,33 @@ export async function apiRequest(
   method: string,
   url: string,
   data?: unknown | undefined,
-): Promise<Response> {
+  options?: RequestInit,
+): Promise<any> {
+  const sessionToken = sessionStorage.getItem('sessionToken');
+  
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers: {
+      ...(data ? { "Content-Type": "application/json" } : {}),
+      ...(sessionToken ? { "X-Admin-Session": sessionToken } : {}),
+      ...(options?.headers || {}),
+    },
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
+    ...options,
   });
 
   await throwIfResNotOk(res);
+  
+  if (res.status === 204) {
+    return null;
+  }
+  
+  const contentType = res.headers.get("content-type");
+  if (contentType?.includes("application/json")) {
+    return await res.json();
+  }
+  
   return res;
 }
 
@@ -29,8 +47,11 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    const sessionToken = sessionStorage.getItem('sessionToken');
+    
     const res = await fetch(queryKey.join("/") as string, {
       credentials: "include",
+      headers: sessionToken ? { "X-Admin-Session": sessionToken } : {},
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
