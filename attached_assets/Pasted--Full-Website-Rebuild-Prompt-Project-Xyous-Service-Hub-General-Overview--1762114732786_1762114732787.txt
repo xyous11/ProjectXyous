@@ -1,0 +1,148 @@
+⚡️ **Full Website Rebuild Prompt — Project: Xyous Service Hub**
+
+---
+
+### 💡 General Overview
+
+This project is a **real interactive service platform** connecting clients and admins (**Xyous** and **ZVX**).
+The goal is to make a **fully functional, elegant, and responsive website** with a real backend, real-time updates, browser notifications, and iOS 26-style glassmorphism design.
+
+---
+
+### 🎯 **User Features**
+
+* Clients can submit a **service request** easily.
+* Clients see **how many admins are online** (e.g., “2/2 Admins Online”).
+* Clients get **real-time browser notifications** when the admin responds.
+
+---
+
+### 🧰 **Admin Features**
+
+* Hidden admin page (accessed secretly).
+* See all incoming requests in real-time (from database).
+* See which admins are currently online.
+* Accept or reject service requests.
+* Respond to clients with messages or confirmation.
+
+---
+
+### 🎨 **Design (UI/UX)**
+
+* Style: **iOS 26 glassmorphism + smooth animations.**
+* Colors:
+
+  * **Dark Grey (main background)**
+  * **Light Blue Galaxy** (for highlights and accents).
+* All cards and panels should be:
+
+  * Transparent with **blurred glass effect** (frosted look).
+  * Have **light reflections and subtle glass texture.**
+* Add smooth **transitions and animations** similar to iOS apps.
+* Fully **responsive design** for desktop and mobile.
+
+---
+
+### ⚙️ **Functional Requirements**
+
+1. **Real Service Request System**
+
+   * Store all requests in a **real backend/database** (Firebase Firestore or Node.js + MongoDB).
+   * Requests should appear instantly on the admin dashboard (without reload).
+   * Admins can approve, reject, or reply to requests, and clients receive instant updates.
+
+2. **Admin Online Status**
+
+   * There are exactly **2 admins:** `Xyous` and `ZVX`.
+   * When either is connected, the database updates their status.
+   * Clients see a live counter (e.g., “2/2 online” or “1/2 online”).
+
+3. **Browser Notifications**
+
+   * When a client sends a request → all admins receive a **browser notification** even if they’re on another tab.
+   * When an admin accepts a request → the client gets a **browser notification** instantly.
+
+4. **Secret Admin Access**
+
+   * No visible login page.
+   * Access by clicking **“Terms and Conditions”** and typing `admin`.
+   * The system should validate instantly (no long delay).
+   * Add real security so regular users can’t access admin features even if they know the trick.
+
+5. **Multilingual System**
+
+   * Website must be available in **Arabic and English**.
+   * Add a **language switcher** (translator toggle).
+   * All translations must be accurate and human-quality (not machine gibberish).
+
+6. **Pricing Logic**
+
+   * Maximum allowed price = **$100 USD.**
+   * Requests with prices above this should be rejected automatically.
+
+---
+
+### 🧠 **Technical & Backend Requirements**
+
+* Use a **real database** (Firebase Firestore or Node.js + MongoDB).
+* Replace all placeholder or example data with **actual live data.**
+* Fix all known errors, including:
+
+  * `TypeError: Cannot read properties of undefined (reading 'success')`
+  * `A <Select.Item /> must have a value prop that is not an empty string`
+* Review all `<Select>` components:
+
+  * Each must have a **non-empty `value` prop.**
+  * Add proper placeholders like `"Select an option"`.
+  * Ignore any fetched data entries without valid `id`.
+
+---
+
+### 🧩 **Code Review & Stability**
+
+* Clean up unused or temporary code.
+* Ensure **all server actions** return a proper JSON response, for example:
+  `{ success: true }` or `{ success: false, error: '...' }`.
+* Fix frontend-backend communication issues so no undefined values are returned.
+* The site must run **completely error-free at runtime.**
+
+---
+
+### 🔐 **Security**
+
+* Hide admin routes and pages from non-admin users.
+* Protect backend endpoints (validate requests properly).
+* Remove any unnecessary waiting or long delays in the admin access check.
+
+---
+
+### 🌐 **Final Deliverable**
+
+* 100% **fully working real website**, not a demo or mockup.
+* **Backend + Database + Notifications** fully functional.
+* **Beautiful iOS 26-style** glassmorphism design (dark grey + galaxy blue).
+* **Two languages (EN/AR)** toggleable.
+* **Stable admin dashboard** with online tracking.
+* **Real-time updates and notifications**.
+* **No runtime or UI errors**.
+
+---
+
+### 🧾 **English Summary (for clarity)**
+
+Create a real, stable service platform (Xyous Service Hub) with:
+
+* Real backend integration (Firebase/Node).
+* Real-time updates & browser notifications.
+* Hidden admin login (“Terms and Conditions” + typing "admin").
+* Dual-language (EN/AR).
+* Glassmorphism (dark grey + galaxy light blue) iOS 26-style UI.
+* Fix all current runtime and component errors.
+* Admin online tracker (2 admins: Xyous & ZVX).
+* Fully responsive, secure, and stable build.
+* Max service price = $100.
+
+---
+
+📦 **Expected Output:**
+A **complete, polished, functional website** — fully tested, secure, elegant, and error-free.
